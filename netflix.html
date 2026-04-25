@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naftallix 🎬</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --red:#e50914;--dark:#141414;--dark2:#1f1f1f;--dark3:#2a2a2a;
+  --text:#ffffff;--text-muted:#b3b3b3;--text-dim:#777;
+  --pink:#ff6b9d;--purple:#c77dff;--gold:#f5c518;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:56px;
+  background:linear-gradient(to right,rgba(0,0,0,0.9),rgba(0,0,0,0.6));
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 0;gap:28px;z-index:100;
+}
+.sidebar-logo{font-family:'Bebas Neue',cursive;font-size:22px;color:var(--pink);letter-spacing:1px;writing-mode:vertical-rl;transform:rotate(180deg);}
+.sidebar-icon{font-size:20px;opacity:0.5;cursor:pointer;transition:opacity 0.2s;}
+.sidebar-icon:hover,.sidebar-icon.active{opacity:1;}
+.sidebar-icon.active{filter:drop-shadow(0 0 6px var(--pink));}
+
+/* ===== MAIN ===== */
+.main{margin-left:56px;min-height:100vh;}
+
+/* ===== HERO BANNER ===== */
+.hero{position:relative;width:100%;height:56vw;max-height:520px;min-height:280px;overflow:hidden;}
+.hero-bg{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#1a0a2e 0%,#2d1b4e 30%,#1a2a4e 60%,#0d1a2e 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-photo-placeholder{
+  position:absolute;right:0;top:0;bottom:0;width:65%;
+  background:linear-gradient(135deg,#2d1b4e,#1a3a5e);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-photo-placeholder img{width:100%;height:100%;object-fit:cover;}
+.hero-overlay-left{position:absolute;inset:0;background:linear-gradient(to right,rgba(20,10,46,1) 25%,rgba(20,10,46,0.8) 50%,rgba(20,10,46,0) 80%);}
+.hero-overlay-bottom{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,var(--dark),transparent);}
+.hero-content{position:absolute;left:0;bottom:0;padding:20px 24px 28px;max-width:55%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:white;font-size:10px;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:10px;}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(28px,6vw,64px);line-height:0.95;margin-bottom:10px;text-shadow:0 4px 20px rgba(0,0,0,0.8);}
+.hero-title span{color:var(--pink);}
+.hero-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-muted);margin-bottom:12px;flex-wrap:wrap;}
+.hero-meta-badge{padding:2px 6px;border:1px solid var(--text-muted);border-radius:2px;font-size:10px;font-weight:700;}
+.hero-meta-badge.hd{color:#46d369;border-color:#46d369;}
+.hero-meta-badge.age{border-color:var(--text-muted);}
+.hero-desc{font-size:clamp(11px,1.8vw,14px);color:var(--text-muted);line-height:1.6;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-btn{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:0.2s;text-decoration:none;}
+.hero-btn-play{background:white;color:black;}
+.hero-btn-play:hover{background:rgba(255,255,255,0.8);}
+.hero-btn-info{background:rgba(109,109,110,0.7);color:white;}
+.hero-btn-info:hover{background:rgba(109,109,110,0.5);}
+
+/* ===== ROWS ===== */
+.rows{padding:0 0 60px;}
+.row{margin-bottom:4px;padding:0 16px;}
+.row-header{display:flex;align-items:baseline;gap:12px;padding:20px 0 12px;}
+.row-title{font-size:clamp(13px,2.5vw,18px);font-weight:800;color:var(--text);}
+.row-subtitle{font-size:11px;color:var(--pink);font-weight:700;cursor:pointer;}
+.row-subtitle:hover{text-decoration:underline;}
+.cards-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none;}
+.cards-scroll::-webkit-scrollbar{display:none;}
+
+/* CARD */
+.card{flex-shrink:0;width:clamp(100px,22vw,160px);border-radius:4px;overflow:hidden;cursor:pointer;position:relative;transition:transform 0.3s ease,box-shadow 0.3s ease;background:var(--dark3);}
+.card:hover{transform:scale(1.08);z-index:20;box-shadow:0 0 0 2px var(--pink),0 20px 40px rgba(0,0,0,0.7);}
+.card-img{width:100%;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:36px;}
+.card-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.card-badge{position:absolute;top:6px;left:6px;background:var(--red);color:white;font-family:'Bebas Neue',cursive;font-size:12px;padding:1px 5px;border-radius:2px;letter-spacing:0.5px;z-index:2;}
+.card-badge.new{background:var(--pink);}
+.card-badge.top{background:var(--gold);color:black;}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 50%);opacity:0;transition:opacity 0.3s;}
+.card:hover .card-overlay{opacity:1;}
+.card-info{position:absolute;bottom:0;left:0;right:0;padding:8px;opacity:0;transition:opacity 0.3s;}
+.card:hover .card-info{opacity:1;}
+.card-name{font-size:10px;font-weight:700;line-height:1.3;margin-bottom:4px;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;}
+.card-tag{font-size:8px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.15);padding:1px 5px;border-radius:2px;}
+
+/* LANDSCAPE CARD */
+.card.landscape{width:clamp(150px,32vw,220px);}
+.card.landscape .card-img{aspect-ratio:16/9;}
+
+/* NUMBERED */
+.card-numbered{position:relative;}
+.card-number{position:absolute;bottom:-8px;left:-6px;font-family:'Bebas Neue',cursive;font-size:clamp(50px,12vw,80px);color:var(--dark);-webkit-text-stroke:2px var(--text-muted);line-height:1;z-index:1;pointer-events:none;}
+
+/* CONTINUE WATCHING */
+.card.continue .card-img{aspect-ratio:16/9;}
+.progress-bar-wrap{height:3px;background:rgba(255,255,255,0.15);}
+.progress-bar{height:100%;background:var(--red);}
+
+/* ===== TOP NAV ===== */
+.topnav{position:fixed;top:0;left:56px;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(to bottom,rgba(0,0,0,0.9),transparent);z-index:50;transition:background 0.3s;}
+.topnav.scrolled{background:rgba(20,20,20,0.98);}
+.topnav-brand{font-family:'Bebas Neue',cursive;font-size:26px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;}
+.topnav-right{display:flex;align-items:center;gap:14px;}
+.topnav-icon{font-size:18px;cursor:pointer;opacity:0.8;}
+.topnav-icon:hover{opacity:1;}
+.topnav-avatar{width:30px;height:30px;border-radius:4px;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;font-weight:800;font-family:'Bebas Neue',cursive;color:white;}
+
+/* ===== BACK BTN ===== */
+.back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:4px;background:rgba(109,109,110,0.5);color:white;font-size:13px;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:0.2s;margin:0 16px 20px;}
+.back-btn:hover{background:rgba(109,109,110,0.8);}
+
+/* ===== FOOTER ===== */
+.nf-footer{padding:40px 24px;border-top:1px solid var(--dark3);text-align:center;}
+.nf-footer-logo{font-family:'Bebas Neue',cursive;font-size:28px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.nf-footer-text{font-size:12px;color:var(--text-dim);line-height:1.8;}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav" id="topnav">
+  <div class="topnav-brand">Naftallix</div>
+  <div class="topnav-right">
+    <div class="topnav-avatar">N</div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">Naftallix</div>
+  <div style="flex:1;"></div>
+  <span class="sidebar-icon active">🏠</span>
+  <div style="flex:1;"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-photo-placeholder">
+        <!-- ✏️ GANTI: foto hero besar di background kanan -->
+        <img src="Foto_Allin_40.jpeg" alt="Naftallin Khalisah"/>
+      </div>
+      <div class="hero-overlay-left"></div>
+      <div class="hero-overlay-bottom"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🎬 MOMEN SPESIAL</div>
+        <div class="hero-title">Naftallin<br><span>Khalisah</span></div>
+        <div class="hero-meta">
+          <span style="color:#46d369;font-weight:800;">17 Tahun</span>
+          <span>2026</span>
+          <span class="hero-meta-badge hd">04</span>
+          <span class="hero-meta-badge age">25</span>
+          <span>Ulang Tahun</span>
+        </div>
+        <div class="hero-desc">
+          Kisah luar biasa dari gadis bernama Naftallin Khalisah — penuh tawa, kenangan indah, dan momen tak terlupakan. Sebuah perayaan 17 tahun kehadirannya yang membuat dunia jadi lebih berwarna.
+        </div>
+        <div class="hero-buttons">
+          <a href="birthday_naftallin.html" class="hero-btn hero-btn-play">▶ Buka Diary</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rows" style="padding-top:20px;">
+
+    <!-- BACK BUTTON -->
+    <a href="birthday_naftallin.html" class="back-btn">← Kembali ke Diary</a>
+
+    <!-- ROW 2: TOP 10 -->
+    <div class="row">
+      <div class="row-header">
+        <span class="row-title">Top 10 Momen Tahun Ini</span>
+        <span class="row-subtitle">Lihat Semua</span>
+      </div>
+      <div class="cards-scroll">
+
+        <div class="card card-numbered" style="margin-left:14px;">
+          <div class="card-number">1</div>
+          <div class="card-img" style="background:linear-gradient(135deg,#1a0a2e,#2d1b4e);">
+            <!-- ✏️ GANTI: foto-top1.jpg -->
+            <img src="Foto_Allin_3.jpeg" alt="Momen Paling Berkesan"/>
+            <div class="card-badge top">TOP</div>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Momen Paling Berkesan</div><div class="card-tags"><span class="card-tag">Terbaik</span><span class="card-tag">2025</span></div></div>
+          </div>
+        </div>
+
+        <div class="card card-numbered" style="margin-left:14px;">
+          <div class="card-number">2</div>
+          <div class="card-img" style="background:linear-gradient(135deg,#2e1a0a,#4e2d1b);">
+            <!-- ✏️ GANTI: foto-top2.jpg -->
+            <img src="Foto_Allin_25.jpeg" alt="Spontaneous Day"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Spontaneous Day</div><div class="card-tags"><span class="card-tag">Fun</span><span class="card-tag">Vibes</span></div></div>
+          </div>
+        </div>
+
+        <div class="card card-numbered" style="margin-left:14px;">
+          <div class="card-number">3</div>
+          <div class="card-img" style="background:linear-gradient(135deg,#0a2e1a,#1b4e2d);">
+            <!-- ✏️ GANTI: foto-top3.jpg -->
+            <img src="Foto_Allin_26.jpeg" alt="Hari yang Tenang"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Hari yang Tenang</div><div class="card-tags"><span class="card-tag">Aesthetic</span></div></div>
+          </div>
+        </div>
+
+        <div class="card card-numbered" style="margin-left:14px;">
+          <div class="card-number">4</div>
+          <div class="card-img" style="background:linear-gradient(135deg,#1a1a0a,#2e2e1b);">
+            <!-- ✏️ GANTI: foto-top4.jpg -->
+            <img src="Foto_Allin_27.jpeg" alt="Golden Moment"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Golden Moment</div><div class="card-tags"><span class="card-tag">Spesial</span></div></div>
+          </div>
+        </div>
+
+        <div class="card card-numbered" style="margin-left:14px;">
+          <div class="card-number">5</div>
+          <div class="card-img" style="background:linear-gradient(135deg,#2e0a1a,#4e1b2d);">
+            <!-- ✏️ GANTI: foto-top5.jpg -->
+            <img src="Foto_Allin_28.jpeg" alt="Musik dan Vibes"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Musik & Vibes</div><div class="card-tags"><span class="card-tag">Music</span></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ROW 5: BESTIE COLLECTION -->
+    <div class="row">
+      <div class="row-header">
+        <span class="row-title">Bestie Collection 👭</span>
+        <span class="row-subtitle">Lihat Semua</span>
+      </div>
+      <div class="cards-scroll">
+
+        <div class="card">
+          <div class="card-img" style="background:linear-gradient(135deg,#2e0a2e,#4e1a4e);">
+            <!-- ✏️ GANTI: foto-bff1.jpg -->
+            <img src="Foto_Allin_29.jpeg" alt="BFF Goals"/>
+            <div class="card-badge new" style="background:var(--purple);">BESTIE</div>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">BFF Goals 💜</div><div class="card-tags"><span class="card-tag">Bestie</span><span class="card-tag">Love</span></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:linear-gradient(135deg,#0a2e2e,#1a4e4e);">
+            <!-- ✏️ GANTI: foto-bff2.jpg -->
+            <img src="Foto_Allin_10.jpeg" alt="Cheers to Us"/>
+            <div class="card-badge new" style="background:var(--purple);">BESTIE</div>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Cheers to Us! 🥂</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:linear-gradient(135deg,#2e2e0a,#4e4e1a);">
+            <!-- ✏️ GANTI: foto-bff3.jpg -->
+            <img src="Foto_Allin_37.jpeg" alt="Rainbow Days"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Rainbow Days 🌈</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img" style="background:linear-gradient(135deg,#2e0a0a,#4e1a1a);">
+            <!-- ✏️ GANTI: foto-bff4.jpg -->
+            <img src="Foto_Allin_38.jpeg" alt="Drama Queens"/>
+            <div class="card-overlay"></div>
+            <div class="card-info"><div class="card-name">Drama Queens 🎭</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end rows -->
+
+  <!-- FOOTER -->
+  <div class="nf-footer">
+    <div class="nf-footer-logo">Naftallix</div>
+    <div class="nf-footer-text">
+      Dibuat serius untuk adik Naftallin Khalisah<br>
+      Selamat ulang tahun yang ke-17 ✨<br>
+      <span style="color:var(--pink);font-weight:700;">© 2026 Naftallix Originals</span>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('topnav');
+  if(window.scrollY>50)nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+</script>
+</body>
+</html>
